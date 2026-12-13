@@ -1,0 +1,31 @@
+{
+  "users": [
+    {
+      "id": "user-aab0fdeb-2ac5-4480-a1c0-a2743b01d23a",
+      "fullName": "Test Citizen",
+      "email": "citizen@example.com",
+      "role": "citizen",
+      "accountStatus": "Approved",
+      "password": {
+        "salt": "83166097112f26f9c84520b7e9afffa8",
+        "hash": "16fe8e63e560f02de2a490c83467d140ca64ae876a72f461e0bff1ecd7d6aad34a62557cd59d5e0e6a78210c27b95bf0d942a60e4fc12fe2ae45f0d43fe19e97"
+      },
+      "createdAt": "2026-12-13T08:31:54.934Z"
+    }
+  ],
+  "reports": [],
+  "feedback": [],
+  "notifications": [
+    {
+      "id": "notice-bfdb8789-96c7-48d7-827d-d3a6a11d90b0",
+      "userId": "user-aab0fdeb-2ac5-4480-a1c0-a2743b01d23a",
+      "title": "Account created",
+      "message": "Welcome to Brikshya OS.",
+      "read": false,
+      "createdAt": "2026-12-13T08:31:54.949Z"
+    }
+  ],
+  "contributions": [],
+  "campaigns": [],
+  "socialApplications": []
+}
