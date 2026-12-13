@@ -686,12 +686,29 @@ async function fetchNominatimGeocoding(url) {
 }
 
 function filterAgricultureLocations(locations, districtFilter, provinceFilter) {
-  let matches = locations;
-  const district = districtFilter.toLocaleLowerCase();
-  const province = provinceFilter.toLocaleLowerCase();
-  if (district) matches = matches.filter(item => `${item.district} ${item.name}`.toLocaleLowerCase().includes(district));
-  if (province) matches = matches.filter(item => item.province.toLocaleLowerCase().includes(province));
+  let matches = locations.map(item => ({ ...item, province: normalizeNepalProvince(item.province) }));
+  const normalize = value => String(value || "").normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase().replace(/[^a-z0-9]/g, "");
+  const district = normalize(districtFilter);
+  const province = normalize(normalizeNepalProvince(provinceFilter));
+  if (district) matches = matches.filter(item => normalize(`${item.district} ${item.name}`).includes(district));
+  if (province) matches = matches.filter(item => normalize(item.province).includes(province));
   return matches;
+}
+
+function normalizeNepalProvince(value) {
+  const normalized = String(value || "").normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase().replace(/[^a-z0-9]/g, "");
+  const numberedProvince = normalized.match(/^(?:province)?(?:no)?([1-7])$/);
+  if (numberedProvince) {
+    return ["", "Koshi", "Madhesh", "Bagmati", "Gandaki", "Lumbini", "Karnali", "Sudurpashchim"][Number(numberedProvince[1])];
+  }
+  if (normalized.includes("bagamati") || normalized.includes("bagmati")) return "Bagmati";
+  if (normalized.includes("sudurpashchim") || normalized.includes("sudurpaschim")) return "Sudurpashchim";
+  if (normalized.startsWith("koshi")) return "Koshi";
+  if (normalized.startsWith("madhesh")) return "Madhesh";
+  if (normalized.startsWith("gandaki")) return "Gandaki";
+  if (normalized.startsWith("lumbini")) return "Lumbini";
+  if (normalized.startsWith("karnali")) return "Karnali";
+  return String(value || "");
 }
 
 async function getAgricultureLocations(query, districtFilter, provinceFilter) {
@@ -710,7 +727,7 @@ async function getAgricultureLocations(query, districtFilter, provinceFilter) {
       .filter(item => item.country_code === "NP" && isNepalCoordinate(Number(item.latitude), Number(item.longitude)))
       .map(item => ({
         name: String(item.name || "Unnamed location"),
-        province: String(item.admin1 || ""),
+        province: normalizeNepalProvince(item.admin1),
         district: String(item.admin2 || ""),
         municipality: String(item.admin3 || ""),
         feature: String(item.feature || ""),

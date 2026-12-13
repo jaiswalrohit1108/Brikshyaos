@@ -44,8 +44,8 @@
       "role": "admin",
       "accountStatus": "Approved",
       "password": {
-        "salt": "17da4a1b8ae9c7fd829b1db1ce947135",
-        "hash": "7cfa3266894b35c91579ea7f6bfcaac1e8d3b08cf3d34994a9e5720b3716782356676a14e1456c3247e2c7c1803888b0fea759b14c8ec1f6e3a69a1ebea695b2"
+        "salt": "2cc2600699a1c18a6ed4c159bb0e65a9",
+        "hash": "cc30f1884c91cd79319e329543db39c205bc481a0296cfaecc643c783da9eb82f04f6a3db33afd30c00e982e8a60495535aedb8ed38b2197020063668fd22044"
       },
       "phone": "000-0000000",
       "address": "Demo address, Nepal"
@@ -58,8 +58,8 @@
       "role": "citizen",
       "accountStatus": "Approved",
       "password": {
-        "salt": "9f1128e4f77b01cee6496f992f8ab965",
-        "hash": "91fcf6965d753901934f74dd858855c37115fb3f18c8759fa34b4f6004ff78f422260a0d6b9b58e96df44eb114a944b7a96b43b6c2c5b605f626c24f868a2323"
+        "salt": "cd5f16a98ed1fe1e57aeaf4814674210",
+        "hash": "6172b32ea756aeceab48cdd59da400004ac87b5d2e343e3d095ead69586bc2de66a9fc83d995da5adeb6d2c4ed39387a3c7f4db62715e01c5e4cf295c3ed9663"
       },
       "phone": "000-0000000",
       "address": "Demo address, Nepal"
@@ -72,8 +72,8 @@
       "role": "social_worker",
       "accountStatus": "Approved",
       "password": {
-        "salt": "32cb5678108810fbab51bb24d429d1c7",
-        "hash": "c71342d4e3315605da83d686f6894e1a7fc7dd82ce4042c34a4275b5666b0aea74b58c7ff76d1eb2160ec147c66ed6b72f64eb12128e413718edb002ff5094b1"
+        "salt": "e1e3886295578d92ab34e577feabe010",
+        "hash": "a24726dbe6578c74f94cc98ea02de992a2da8342e1c3158ead341e985a55ad8e83244d4bd49413b511c7025f7009972c9eae8de5df922025916eaaf2e25a9610"
       },
       "phone": "000-0000000",
       "address": "Demo address, Nepal"
@@ -86,8 +86,8 @@
       "role": "government",
       "accountStatus": "Approved",
       "password": {
-        "salt": "f380f64de73092114b1a1cdd810ff27f",
-        "hash": "58b8f8a3e413f5d159a38d05f41baafb694a4e6af300eb7ccfcab2e39e75e66112da05875bd4c227d6a7d6e771dc4771a9ac5d098d4398a180512c3f1a01c424"
+        "salt": "726f04e8e1472ec8d799b065c4f8b1e6",
+        "hash": "d641c7eafb046ac0ab7776dbc41105c4d8c3feafb77ba85582fa303d40157ea70a107042748d290ecca40cfd7c73a124394cfd704aa9937c1337de24cac436a2"
       },
       "phone": "000-0000000",
       "address": "Demo address, Nepal"
