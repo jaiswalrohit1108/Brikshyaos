@@ -1,0 +1,67 @@
+{
+  "currency": "NPR",
+  "source": {
+    "title": "NEA Consumer Tariff Rates",
+    "pageUrl": "https://nea.org.np/en/pages/consumer-tariff-rates",
+    "documentUrl": "https://nea.org.np/uploads/shares/Tarrif_rates/Consumer_Tarrif_data.pdf",
+    "documentCreatedOn": "2022-01-24",
+    "documentLastModified": "2025-11-03",
+    "effectiveDate": null,
+    "checkedOn": "2026-12-13",
+    "note": "The official NEA page currently links this schedule. The PDF does not state its effective date; confirm current rates and additional charges against the latest NEA bill."
+  },
+  "categories": {
+    "5A": {
+      "lifelineThresholdKwh": 20,
+      "slabs": [
+        { "from": 0, "to": 20, "rate": 0, "lifelineRate": 3 },
+        { "from": 21, "to": 30, "rate": 6.5 },
+        { "from": 31, "to": 50, "rate": 8 },
+        { "from": 51, "to": 100, "rate": 9.5 },
+        { "from": 101, "to": 250, "rate": 9.5 },
+        { "from": 251, "to": null, "rate": 11 }
+      ],
+      "serviceCharges": [
+        { "maxKwh": 20, "amount": 30 },
+        { "maxKwh": 50, "amount": 50 },
+        { "maxKwh": 100, "amount": 75 },
+        { "maxKwh": 250, "amount": 100 },
+        { "maxKwh": null, "amount": 150 }
+      ]
+    },
+    "15A": {
+      "slabs": [
+        { "from": 0, "to": 20, "rate": 4 },
+        { "from": 21, "to": 30, "rate": 6.5 },
+        { "from": 31, "to": 50, "rate": 8 },
+        { "from": 51, "to": 100, "rate": 9.5 },
+        { "from": 101, "to": 250, "rate": 9.5 },
+        { "from": 251, "to": null, "rate": 11 }
+      ],
+      "serviceCharges": [
+        { "maxKwh": 20, "amount": 50 },
+        { "maxKwh": 50, "amount": 75 },
+        { "maxKwh": 100, "amount": 100 },
+        { "maxKwh": 250, "amount": 125 },
+        { "maxKwh": null, "amount": 175 }
+      ]
+    },
+    "30A": {
+      "slabs": [
+        { "from": 0, "to": 20, "rate": 5 },
+        { "from": 21, "to": 30, "rate": 6.5 },
+        { "from": 31, "to": 50, "rate": 8 },
+        { "from": 51, "to": 100, "rate": 9.5 },
+        { "from": 101, "to": 250, "rate": 9.5 },
+        { "from": 251, "to": null, "rate": 11 }
+      ],
+      "serviceCharges": [
+        { "maxKwh": 20, "amount": 75 },
+        { "maxKwh": 50, "amount": 100 },
+        { "maxKwh": 100, "amount": 125 },
+        { "maxKwh": 250, "amount": 150 },
+        { "maxKwh": null, "amount": 200 }
+      ]
+    }
+  }
+}

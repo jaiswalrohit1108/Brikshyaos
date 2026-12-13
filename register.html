@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Create a citizen or social worker Brikshya OS account.">
+  <title>Create Account — Brikshya OS</title>
+  <link rel="icon" type="image/jpeg" href="/assets/images/icon.jpeg"><link rel="stylesheet" href="/css/style.css">
+</head>
+<body data-page="register" class="auth-page">
+  <a class="skip-link" href="#main-content">Skip to registration</a>
+  <main class="auth-shell auth-shell-wide" id="main-content">
+    <a class="brand-lockup auth-brand" href="/" aria-label="Brikshya OS home">
+      <svg class="tree-logo" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M24 43V24M24 33l-9-8m9 2 9-9M24 27l-1-13" stroke="currentColor" stroke-width="2.7" stroke-linecap="round"/><path d="M22 6c-4 0-7 3-7 7 0 1 .2 2 .7 2.9A7 7 0 0 0 13 29a6.7 6.7 0 0 0 6.4 4.8h9.2A8.4 8.4 0 0 0 37 25.4a8.3 8.3 0 0 0-5-7.7A8 8 0 0 0 22 6Z" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/></svg>
+      <span>Brikshya OS<small>One Platform. One Planet. A Sustainable Future.</small></span>
+    </a>
+    <section class="auth-card" aria-labelledby="auth-title">
+      <p class="eyebrow">Join your community</p>
+      <h1 id="auth-title">Create an account</h1>
+      <p class="muted">Choose an account type. Social worker access is enabled after administrator verification.</p>
+      <form id="register-form">
+        <div class="form-grid auth-form-grid">
+          <div class="form-field full"><label for="register-role">Account type</label><select id="register-role" name="role" required><option value="citizen">Citizen</option><option value="social_worker">Social worker applicant</option></select></div>
+          <div class="form-field"><label for="register-name">Full name</label><input id="register-name" name="fullName" autocomplete="name" minlength="2" maxlength="100" required></div>
+          <div class="form-field"><label for="register-email">Email address</label><input id="register-email" name="email" type="email" autocomplete="email" maxlength="254" required></div>
+          <div class="form-field full"><label for="register-password">Password</label><div class="password-field"><input id="register-password" name="password" type="password" autocomplete="new-password" minlength="10" maxlength="128" required><button class="password-toggle" type="button" data-toggle-password="register-password" aria-label="Show password" aria-pressed="false">Show</button></div><small>Use 10–128 characters with uppercase, lowercase, a number, and a symbol.</small></div>
+          <div class="form-field"><label for="register-phone">Phone</label><input id="register-phone" name="phone" type="tel" autocomplete="tel" maxlength="24" required></div>
+          <div class="form-field"><label for="register-address">Municipality / general address</label><input id="register-address" name="address" autocomplete="address-level2" minlength="3" maxlength="160" required><small>Do not enter a precise private residence address.</small></div>
+          <div id="social-fields" class="form-grid full social-registration-fields" hidden>
+            <div class="form-field"><label for="register-citizenship">Citizenship ID number</label><input id="register-citizenship" name="citizenshipId" minlength="4" maxlength="40" autocomplete="off"></div>
+            <div class="form-field"><label for="register-document">Citizenship document</label><input id="register-document" name="citizenshipDocument" type="file" accept="image/jpeg,image/png,application/pdf"><small>JPEG, PNG, or PDF · maximum 2 MB. Encrypted in server storage and visible only to administrators for verification.</small></div>
+            <div class="form-field full"><label for="register-reason">Reason for joining as a social worker</label><textarea id="register-reason" name="reason" minlength="20" maxlength="1000"></textarea></div>
+            <div class="form-field full policy-field"><label for="register-policy"><input id="register-policy" name="policyAccepted" type="checkbox"> I agree to handle reports responsibly, protect community privacy, verify observations honestly, and never make false resolution claims.</label></div>
+          </div>
+          <div class="form-actions full"><button class="btn btn-primary auth-submit" type="submit">Create citizen account</button></div>
+        </div>
+        <p class="auth-error" id="register-error" role="alert" aria-live="polite"></p>
+      </form>
+      <p class="auth-switch">Already have an account? <a href="/login.html">Sign in</a></p>
+    </section>
+    <a class="auth-home-link" href="/">← Back to Brikshya OS</a>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>

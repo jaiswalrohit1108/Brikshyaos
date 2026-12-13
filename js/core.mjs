@@ -56,34 +56,91 @@ export function calculateEnergySavings(monthlyKwh, rateNprPerKwh, savingPercent)
 export function calculateNeaDomesticBill(monthlyKwh, tariffConfig) {
   const usage = Number(monthlyKwh);
   if (!Number.isFinite(usage) || usage < 0) throw new TypeError("Monthly electricity use must be zero or more.");
-  const minimumCharge = Number(tariffConfig?.minimumCharge ?? 0);
   const slabs = tariffConfig?.slabs;
-  if (!Array.isArray(slabs) || !slabs.length) throw new TypeError("A tariff configuration is required.");
+  const serviceCharges = tariffConfig?.serviceCharges;
+  if (!Array.isArray(slabs) || !slabs.length || !Array.isArray(serviceCharges) || !serviceCharges.length) {
+    throw new TypeError("A tariff configuration with energy and service-charge slabs is required.");
+  }
 
   let remaining = usage;
   let energyCharge = 0;
+  let previousUpper = 0;
   const breakdown = [];
   for (const slab of slabs) {
     if (remaining <= 0) break;
-    const from = Number(slab.from);
-    const to = Number(slab.to);
-    const size = from === 0 ? to : Math.max(0, to - from + 1);
+    const to = slab.to == null ? null : Number(slab.to);
+    const from = Number(slab.from ?? previousUpper);
+    if (to !== null && (!Number.isFinite(to) || to <= previousUpper)) throw new TypeError("Tariff energy slabs must have increasing usage limits.");
+    const size = to === null ? remaining : to - previousUpper;
     const units = Math.min(remaining, size);
     if (units > 0) {
-      const cost = units * Number(slab.rate);
+      const standardRate = Number(slab.rate);
+      const lifelineRate = slab.lifelineRate == null ? null : Number(slab.lifelineRate);
+      const rate = usage > Number(tariffConfig.lifelineThresholdKwh ?? Infinity) && lifelineRate !== null
+        ? lifelineRate
+        : standardRate;
+      if (!Number.isFinite(rate) || rate < 0) throw new TypeError("Tariff rates must be non-negative numbers.");
+      const cost = units * rate;
       energyCharge += cost;
-      breakdown.push({ units: round2(units), rate: Number(slab.rate), cost: round2(cost), label: `${from}-${to} kWh` });
+      breakdown.push({ units: round2(units), rate, cost: round2(cost), label: `${from}-${to == null ? "above" : to} kWh` });
       remaining -= units;
     }
+    if (to !== null) previousUpper = to;
   }
   if (remaining > 0) throw new TypeError("The tariff slabs do not cover the entered consumption.");
-  const baseCharge = usage <= Number(tariffConfig.minimumKwh || 20) ? minimumCharge : energyCharge;
+  const serviceSlab = serviceCharges.find(slab => slab.maxKwh == null || usage <= Number(slab.maxKwh));
+  if (!serviceSlab || !Number.isFinite(Number(serviceSlab.amount)) || Number(serviceSlab.amount) < 0) {
+    throw new TypeError("The tariff service-charge slabs do not cover the entered consumption.");
+  }
+  const serviceCharge = Number(serviceSlab.amount);
+  const totalCharge = energyCharge + serviceCharge;
   return {
     monthlyKwh: round2(usage),
-    minimumCharge: round2(minimumCharge),
+    minimumCharge: round2(serviceCharge),
+    serviceCharge: round2(serviceCharge),
     energyCharge: round2(energyCharge),
-    baseCharge: round2(baseCharge),
+    baseCharge: round2(totalCharge),
+    totalCharge: round2(totalCharge),
     breakdown,
+  };
+}
+
+export function calculateApplianceUsage(appliances) {
+  if (!Array.isArray(appliances) || appliances.length > 30) {
+    throw new TypeError("Provide up to 30 appliance estimates.");
+  }
+  const items = appliances.map((appliance, index) => {
+    const name = String(appliance?.name ?? "").trim().slice(0, 60) || `Appliance ${index + 1}`;
+    const watts = Number(appliance?.watts);
+    const quantity = Number(appliance?.quantity);
+    const hoursPerDay = Number(appliance?.hoursPerDay);
+    if (!Number.isFinite(watts) || watts < 0 || watts > 100000) {
+      throw new TypeError("Appliance watts must be between 0 and 100,000.");
+    }
+    if (!Number.isInteger(quantity) || quantity < 1 || quantity > 1000) {
+      throw new TypeError("Appliance quantity must be an integer between 1 and 1,000.");
+    }
+    if (!Number.isFinite(hoursPerDay) || hoursPerDay < 0 || hoursPerDay > 24) {
+      throw new TypeError("Appliance hours per day must be between 0 and 24.");
+    }
+    const dailyKwh = watts * quantity * hoursPerDay / 1000;
+    return {
+      name,
+      watts,
+      quantity,
+      hoursPerDay,
+      dailyKwh: round2(dailyKwh),
+      weeklyKwh: round2(dailyKwh * 7),
+      monthlyKwh: round2(dailyKwh * 30),
+    };
+  });
+  const dailyKwh = items.reduce((total, item) => total + item.watts * item.quantity * item.hoursPerDay / 1000, 0);
+  if (dailyKwh * 30 > 100000) throw new TypeError("Combined monthly estimate must be 100,000 kWh or less.");
+  return {
+    dailyKwh: round2(dailyKwh),
+    weeklyKwh: round2(dailyKwh * 7),
+    monthlyKwh: round2(dailyKwh * 30),
+    appliances: items,
   };
 }
 

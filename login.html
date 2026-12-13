@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sign in to your Brikshya OS environmental community workspace.">
+  <title>Sign In — Brikshya OS</title>
+  <link rel="icon" type="image/jpeg" href="/assets/images/icon.jpeg"><link rel="stylesheet" href="/css/style.css">
+</head>
+<body data-page="login" class="auth-page">
+  <a class="skip-link" href="#main-content">Skip to sign in</a>
+  <main class="auth-shell" id="main-content">
+    <a class="brand-lockup auth-brand" href="/" aria-label="Brikshya OS home">
+      <svg class="tree-logo" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M24 43V24M24 33l-9-8m9 2 9-9M24 27l-1-13" stroke="currentColor" stroke-width="2.7" stroke-linecap="round"/><path d="M22 6c-4 0-7 3-7 7 0 1 .2 2 .7 2.9A7 7 0 0 0 13 29a6.7 6.7 0 0 0 6.4 4.8h9.2A8.4 8.4 0 0 0 37 25.4a8.3 8.3 0 0 0-5-7.7A8 8 0 0 0 22 6Z" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/></svg>
+      <span>Brikshya OS<small>One Platform. One Planet. A Sustainable Future.</small></span>
+    </a>
+    <section class="auth-card" aria-labelledby="auth-title">
+      <p class="eyebrow">Your community workspace</p>
+      <h1 id="auth-title">Welcome back</h1>
+      <p class="muted">Sign in to submit reports, follow verified progress, and support local environmental action.</p>
+      <form id="login-form">
+        <div class="form-grid auth-form-grid">
+          <div class="form-field full"><label for="login-email">Email address</label><input id="login-email" name="email" type="email" autocomplete="username" maxlength="254" required></div>
+          <div class="form-field full"><label for="login-password">Password</label><div class="password-field"><input id="login-password" name="password" type="password" autocomplete="current-password" maxlength="128" required><button class="password-toggle" type="button" data-toggle-password="login-password" aria-label="Show password" aria-pressed="false">Show</button></div></div>
+          <div class="form-actions full"><button class="btn btn-primary auth-submit" type="submit">Sign in</button></div>
+        </div>
+        <p class="auth-error" id="login-error" role="alert" aria-live="polite"></p>
+      </form>
+      <p class="auth-switch">New to Brikshya OS? <a href="/register.html">Create an account</a></p>
+      <section id="demo-accounts" class="demo-accounts" aria-labelledby="demo-title" hidden>
+        <h2 id="demo-title">Development demo accounts</h2>
+        <p>These fictional accounts are available only while the server is running in development mode.</p>
+        <div id="demo-account-list" class="demo-account-list"></div>
+      </section>
+    </section>
+    <a class="auth-home-link" href="/">← Back to Brikshya OS</a>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>

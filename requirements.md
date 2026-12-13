@@ -29,12 +29,14 @@ Use a clean, modern green / earth-tone palette, rounded cards, subtle motion, an
 
 ## Technology and data boundaries
 
-Use plain HTML, CSS, and JavaScript with no build step. Include `index.html`, `dashboard.html`, `modules/*.html`, `css/style.css`, and `js/app.js`; CDN links may be used for Leaflet and Chart.js. Reports, feedback, theme/language preferences, and participation totals persist in `localStorage` only. Do not imply client-side reports are transmitted, monitored, or visible on other devices. Label all demo/example chart and weather values. Do not show invented air or water measurements; when no verified source is configured, present a clear absence notice. External map tiles require an internet connection.
+Use plain HTML, CSS, JavaScript, and the existing Node.js HTTP backend with no build step. Include separate login and registration pages. Shared accounts, reports, feedback, worker applications, and verified contribution points persist in the server database; use browser storage only for interface preferences and sample campaign joins. Enforce role permissions in server APIs and encrypt citizenship details and uploaded documents at rest. Demo credentials and demo seeding are development-only. Label modeled/example data and do not show invented air or water measurements; when no verified source is configured, present a clear absence notice.
 
 ## Acceptance checks
 
 - Every required page and six module routes load directly, are linked in the sidebar, and appear in `manus-routes.json`.
-- Report submission validates fields, saves locally, updates report list and map markers, and does not claim external delivery.
+- Approved citizens can submit reports to the shared server, add a Nepal map pin and optional photo, and track status changes.
+- Workers can view the shared queue and update only assigned reports; administrators can assign reports, set priorities, manage users/applications/feedback, and view system statistics.
+- Verified report points and the leaderboard are calculated from server-side records; repeated resolution updates do not duplicate points.
 - Waste search/filter, agriculture rules, energy calculator, theme toggle, and English/Nepali navigation/headings operate.
 - Air/water show no measurements without a verified source; the unavailable status is visible. Sample weather and energy/waste charts have explicit demo labels.
 - Dashboard maps are centered on Nepal and show saved report markers; map-pin selection can populate a report location.

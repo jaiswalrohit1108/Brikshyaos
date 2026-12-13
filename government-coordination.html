@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Demonstration workspace for government coordination referrals.">
+  <title>Government Coordination — Brikshya OS</title>
+  <link rel="icon" type="image/jpeg" href="/assets/images/icon.jpeg">
+  <link rel="stylesheet" href="/css/style.css">
+  <style>
+    .coordination-banner { margin-bottom: 1.25rem; border-left-color: var(--danger); }
+    .coordination-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; margin-bottom: 1rem; }
+    .coordination-form { margin-top: 1rem; padding: 1rem; border: 1px solid var(--line); border-radius: 14px; background: var(--surface-2); }
+    .coordination-list { display: grid; gap: 1rem; }
+    .coordination-item { min-width: 0; padding: 1rem; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+    .coordination-item h3 { overflow-wrap: anywhere; }
+    .coordination-item dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem 1rem; margin: .8rem 0; }
+    .coordination-item dt { color: var(--muted); font-size: .75rem; font-weight: 750; }
+    .coordination-item dd { margin: .12rem 0 0; overflow-wrap: anywhere; }
+    .coordination-notes { white-space: pre-wrap; overflow-wrap: anywhere; }
+    .coordination-message:not(:empty) { margin: .75rem 0; padding: .75rem 1rem; border-radius: 12px; background: var(--surface-2); color: var(--muted); }
+    .coordination-message[data-kind="error"]:not(:empty) { background: color-mix(in srgb, var(--danger) 12%, var(--surface)); color: var(--danger); }
+    .coordination-message[data-kind="success"]:not(:empty) { background: var(--leaf-soft); color: var(--forest); }
+    .coordination-panel[hidden], [hidden] { display: none !important; }
+    @media (max-width: 600px) {
+      .coordination-item dl { grid-template-columns: 1fr; }
+      .coordination-item .form-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body data-page="government-coordination">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <div class="app-shell">
+    <aside class="sidebar" id="appSidebar" aria-label="Application sidebar"></aside>
+    <div class="app-main">
+      <header class="topbar">
+        <button class="icon-button menu-toggle" type="button" data-action="menu" aria-controls="appSidebar" aria-expanded="false"><span aria-hidden="true">☰</span><span class="sr-only">Open navigation</span></button>
+        <span class="topbar-title">Brikshya OS · Coordination demonstration</span>
+        <div class="topbar-actions">
+          <button class="btn btn-secondary btn-small" type="button" data-action="language">नेपाली</button>
+          <button class="btn btn-secondary btn-small" type="button" data-action="theme">Dark mode</button>
+        </div>
+      </header>
+      <main class="page-content" id="main-content">
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">Brikshya OS / Demonstration</p>
+            <h1>Government Coordination</h1>
+            <p>Coordinate report referrals and record demonstration responses in the Brikshya OS workspace.</p>
+          </div>
+          <span class="status-chip warning" id="coordination-role">Checking access</span>
+        </div>
+        <div class="data-notice coordination-banner"><strong>DEMO ENVIRONMENT — NOT CONNECTED TO AN OFFICIAL GOVERNMENT SYSTEM.</strong>Nothing on this page is transmitted to, received by, or acknowledged by a government office. “Referred”, “Received”, and response statuses shown here describe demo records only.</div>
+        <div id="coordination-auth-message" class="coordination-message" role="status" aria-live="polite">Checking your account access…</div>
+        <button id="coordination-auth-retry" class="btn btn-secondary btn-small" type="button" hidden>Retry access check</button>
+
+        <div id="coordination-workspace" hidden>
+          <section id="admin-workspace" class="coordination-panel" hidden aria-labelledby="admin-heading">
+            <section class="page-section">
+              <article class="panel">
+                <div class="panel-head">
+                  <div><h2 id="admin-heading">Create a demo referral</h2><p>Select an available report and enter the authority name for this demonstration record.</p></div>
+                </div>
+                <p id="admin-create-message" class="coordination-message" role="status" aria-live="polite"></p>
+                <form id="referral-create-form" class="coordination-form">
+                  <div class="form-grid">
+                    <div class="form-field">
+                      <label for="referral-report">Eligible report</label>
+                      <select id="referral-report" name="reportId" required>
+                        <option value="">Loading reports…</option>
+                      </select>
+                      <small>Only reports returned as Verified, Assigned, or In Progress are selectable.</small>
+                    </div>
+                    <div class="form-field">
+                      <label for="referral-authority">Authority name</label>
+                      <input id="referral-authority" name="authority" type="text" maxlength="160" autocomplete="organization" required>
+                      <small>Enter the intended authority; this does not contact that authority.</small>
+                    </div>
+                  </div>
+                  <div class="form-actions"><button class="btn btn-primary btn-small" type="submit">Create demo referral</button></div>
+                </form>
+              </article>
+            </section>
+            <section class="page-section">
+              <article class="panel">
+                <div class="coordination-toolbar">
+                  <div><h2>Eligible reports</h2><p class="muted">The referral service excludes ineligible reports and active duplicate referrals.</p></div>
+                  <button class="btn btn-secondary btn-small" type="button" data-refresh="admin">Refresh</button>
+                </div>
+                <p id="admin-reports-message" class="coordination-message" role="status" aria-live="polite"></p>
+                <div id="eligible-reports" class="coordination-list" aria-live="polite"></div>
+              </article>
+            </section>
+            <section class="page-section">
+              <article class="panel">
+                <div class="coordination-toolbar">
+                  <div><h2>Referral monitor</h2><p class="muted">Track demo status and responses recorded in this workspace.</p></div>
+                  <button class="btn btn-secondary btn-small" type="button" data-refresh="admin">Refresh</button>
+                </div>
+                <p id="admin-referrals-message" class="coordination-message" role="status" aria-live="polite"></p>
+                <div id="admin-referrals" class="coordination-list" aria-live="polite"></div>
+              </article>
+            </section>
+          </section>
+
+          <section id="government-workspace" class="coordination-panel" hidden aria-labelledby="government-heading">
+            <section class="page-section">
+              <article class="panel">
+                <div class="coordination-toolbar">
+                  <div><h2 id="government-heading">Demo referrals</h2><p class="muted">Review referral records and save a demonstration status or response.</p></div>
+                  <button class="btn btn-secondary btn-small" type="button" data-refresh="government">Refresh</button>
+                </div>
+                <p id="government-referrals-message" class="coordination-message" role="status" aria-live="polite"></p>
+                <div id="government-referrals" class="coordination-list" aria-live="polite"></div>
+              </article>
+            </section>
+          </section>
+        </div>
+      </main>
+      <footer class="site-footer">
+        <a class="brand-lockup" href="/"><span>Brikshya OS</span></a>
+        <p class="footer-tagline">One Platform. One Planet. A Sustainable Future.</p>
+      </footer>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="/js/app.js"></script>
+  <script type="module" src="/js/government-coordination.js"></script>
+</body>
+</html>

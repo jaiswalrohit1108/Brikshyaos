@@ -1,8 +1,179 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Energy efficiency examples and a household savings calculator for Brikshya OS."><title>Energy Hub — Brikshya OS</title><link rel="icon" type="image/png" href="/assets/images/icon.jpeg"><link rel="stylesheet" href="/css/style.css"><script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script></head>
-<body data-page="energy"><a class="skip-link" href="#main-content">Skip to content</a><div class="app-shell"><aside class="sidebar" id="appSidebar" aria-label="Application sidebar"></aside><div class="app-main"><header class="topbar"><button class="icon-button menu-toggle" type="button" data-action="menu" aria-controls="appSidebar" aria-expanded="false"><span aria-hidden="true">☰</span><span class="sr-only">Open navigation</span></button><span class="topbar-title">Brikshya OS · Energy efficiency</span><div class="topbar-actions"><button class="btn btn-secondary btn-small" type="button" data-action="language">नेपाली</button><button class="btn btn-secondary btn-small" type="button" data-action="theme">Dark mode</button></div></header>
-<main class="page-content" id="main-content"><div class="page-heading"><div><p class="eyebrow">Module 04 / Efficient energy</p><h1><span data-en="Energy Hub" data-ne="ऊर्जा केन्द्र">Energy Hub</span></h1><p>Explore practical energy habits and test an example household-saving scenario.</p></div></div>
-<div class="data-notice"><strong>Configurable tariff estimate</strong>This calculator uses a configurable Nepal domestic tariff structure, not a generated official bill. It excludes taxes, service adjustments, meter charges, demand charges, and other items. Verify the current bill and official NEA tariff before payment decisions.</div>
-<section class="dashboard-grid page-section"><article class="panel"><div class="panel-head"><div><h2><span data-en="Energy efficiency example" data-ne="ऊर्जा दक्षताको उदाहरण">Energy efficiency example</span></h2><p>Illustrative sample values · not measured consumption.</p></div><span class="status-chip">Example</span></div><div class="chart-area"><canvas id="energy-module-chart" role="img" aria-label="Illustrative energy savings chart, not a household measurement"></canvas></div></article><article class="panel"><div class="panel-head"><div><h2><span data-en="Small actions, steady savings" data-ne="साना काम, निरन्तर बचत">Small actions, steady savings</span></h2><p>General efficiency ideas to adapt to local conditions.</p></div></div><div class="tips-grid" style="grid-template-columns:1fr"><div class="tip-card"><strong>Switch off standby</strong><p>Turn off unused lights and appliances when safe and practical.</p></div><div class="tip-card"><strong>Use daylight and ventilation</strong><p>Make use of natural light and airflow where building conditions allow.</p></div><div class="tip-card"><strong>Explore clean energy</strong><p>Compare locally available renewable options and maintenance requirements before investing.</p></div></div></article></section>
-<section class="page-section"><article class="panel"><div class="panel-head"><div><h2><span data-en="Estimate a possible monthly saving" data-ne="सम्भावित मासिक बचत अनुमान गर्नुहोस्">Estimate a possible monthly saving</span></h2><p>Change the example inputs to match your own bill. The savings percentage is only a what-if scenario.</p></div></div><div class="dashboard-grid equal"><div><div class="form-grid"><div class="form-field"><label for="monthly-kwh">Monthly use · kWh</label><input id="monthly-kwh" type="number" min="0" step="1" value="100"></div><div class="form-field"><label for="energy-category">Domestic connection category</label><select id="energy-category"><option value="5A">5 A · 230 V</option><option value="15A">15 A · 230 V</option><option value="30A">30 A · 230 V</option></select><small>Confirm your meter and approved tariff category on the NEA bill.</small></div><div class="form-field full"><label for="saving-percent">What-if usage reduction · <output id="saving-label">15%</output></label><input id="saving-percent" type="range" min="0" max="50" step="1" value="15" oninput="document.getElementById('saving-label').value=this.value+'%'"><small>Try 0–50% to compare a hypothetical change.</small></div></div></div><div class="advice-box"><p class="eyebrow">Estimated example savings / month</p><p class="result-value" id="energy-savings">NPR 180</p><p>Illustrative bill before: <strong id="energy-before">NPR 1,200</strong></p><p>Illustrative bill after: <strong id="energy-after">NPR 1,020</strong></p><p>Example usage avoided: <strong id="saved-kwh">15 kWh</strong></p><p class="field-help" id="energy-breakdown"></p><p class="field-help"><strong>Source:</strong> <a href="https://www.nea.org.np/uploads/shares/Tarrif_rates/Consumer_Tarrif_data.pdf" target="_blank" rel="noopener noreferrer">NEA consumer tariff data (PDF) ↗</a>. Configured values require official confirmation before use as a billing estimate.</p></div></div></article></section>
-</main><footer class="site-footer"><a class="brand-lockup" href="/"><svg class="tree-logo" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M24 43V24M24 33l-9-8m9 2 9-9M24 27l-1-13" stroke="currentColor" stroke-width="2.7" stroke-linecap="round"/><path d="M22 6c-4 0-7 3-7 7 0 1 .2 2 .7 2.9A7 7 0 0 0 13 29a6.7 6.7 0 0 0 6.4 4.8h9.2A8.4 8.4 0 0 0 37 25.4a8.3 8.3 0 0 0-5-7.7A8 8 0 0 0 22 6Z" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/></svg><span>Brikshya OS</span></a><p class="footer-tagline">One Platform. One Planet. A Sustainable Future.</p></footer></div></div><div class="toast" id="toast" role="status" aria-live="polite"></div><script type="module" src="/js/app.js"></script></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Check official Nepal Electricity Authority maintenance notices and service-centre contacts, report electricity issues, and estimate household energy use.">
+  <title>Energy Hub — Brikshya OS</title>
+  <link rel="icon" type="image/png" href="/assets/images/icon.jpeg">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+</head>
+<body data-page="energy">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <div class="app-shell">
+    <aside class="sidebar" id="appSidebar" aria-label="Application sidebar"></aside>
+    <div class="app-main">
+      <header class="topbar">
+        <button class="icon-button menu-toggle" type="button" data-action="menu" aria-controls="appSidebar" aria-expanded="false"><span aria-hidden="true">☰</span><span class="sr-only">Open navigation</span></button>
+        <span class="topbar-title">Brikshya OS · Energy</span>
+        <div class="topbar-actions"><button class="btn btn-secondary btn-small" type="button" data-action="language">नेपाली</button><button class="btn btn-secondary btn-small" type="button" data-action="theme">Dark mode</button></div>
+      </header>
+      <main class="page-content" id="main-content">
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">Module 04 / Electricity and clean energy</p>
+            <h1><span data-en="Energy Hub" data-ne="ऊर्जा केन्द्र">Energy Hub</span></h1>
+            <p>Find NEA-published maintenance notices and service contacts, report a local electricity issue, or estimate household use.</p>
+          </div>
+        </div>
+
+        <div class="data-notice">
+          <strong>Official notices are not a live power-status feed</strong>
+          NEA publishes scheduled maintenance notices and no-light contact numbers; this page cannot confirm unannounced faults, household supply, or restoration. A scheduled end time is not a confirmed restoration estimate. Contact NEA for urgent service and check the source notice before acting.
+        </div>
+
+        <section class="page-section" aria-labelledby="energy-status-heading">
+          <article class="panel">
+            <div class="panel-head">
+              <div><h2 id="energy-status-heading">NEA maintenance notices</h2><p>Officially announced planned interruptions only. Past schedule windows do not prove that electricity has been restored.</p></div>
+              <button class="btn btn-secondary btn-small" id="energy-refresh-official" type="button">Refresh official data</button>
+              <span class="status-chip" id="energy-maintenance-state">Loading</span>
+            </div>
+            <div class="inline-fields energy-filters">
+              <div class="form-field"><label for="energy-notice-district">District search</label><select id="energy-notice-district"><option value="">All districts</option></select></div>
+              <div class="form-field"><label for="energy-notice-province">Province</label><select id="energy-notice-province"><option value="">All provinces</option></select></div>
+            </div>
+            <p class="field-help" id="energy-maintenance-meta" aria-live="polite">Loading the official NEA schedule…</p>
+            <div class="reports-list" id="energy-maintenance-list" aria-live="polite"><div class="empty-state">Loading NEA notices…</div></div>
+            <p class="field-help">For faults or an unplanned power cut, use NEA’s <a href="https://nea.org.np/en/no-light-numbers" target="_blank" rel="noopener noreferrer">official no-light contact directory ↗</a>. A notice’s affected-area wording is not an outage boundary.</p>
+          </article>
+        </section>
+
+        <section class="page-section" aria-labelledby="energy-service-heading">
+          <article class="panel">
+            <div class="panel-head">
+              <div><h2 id="energy-service-heading">District locator and NEA service centres</h2><p>Use a district to search the public directory and centre names in NEA notices.</p></div>
+            </div>
+            <div class="energy-map-layout">
+              <div>
+                <div class="map-canvas" id="energy-map" data-energy-map role="application" aria-label="Interactive Nepal map. Select a district or a service centre to show an approximate town location."></div>
+                <p class="pin-status" id="energy-map-status" aria-live="polite">Choose a district or select a service centre below to show an approximate town point.</p>
+                <p class="map-caption"><span>Town pins are approximate geocoding results, not verified NEA building coordinates or outage boundaries.</span><span>Map tiles: OpenStreetMap</span></p>
+              </div>
+              <div>
+                <div class="inline-fields energy-filters">
+                  <div class="form-field"><label for="energy-directory-district">District</label><select id="energy-directory-district"><option value="">All districts</option></select></div>
+                  <div class="form-field"><label for="energy-directory-province">Province</label><select id="energy-directory-province"><option value="">All provinces</option></select></div>
+                </div>
+                <div class="form-field energy-search"><label for="energy-office-search">Search office name</label><input id="energy-office-search" type="search" placeholder="e.g. Pokhara or Damak" autocomplete="off"></div>
+                <p class="field-help" id="energy-directory-meta" aria-live="polite">Loading NEA-published office contacts…</p>
+                <div class="reports-list energy-office-list" id="energy-office-list" aria-live="polite"><div class="empty-state">Loading NEA service centres…</div></div>
+              </div>
+            </div>
+            <p class="field-help">The NEA contact directory publishes office names, phone numbers, and email addresses, but not street addresses or district fields. District filtering matches the district name when it appears in a published office/notice name; use province and office search for other centres. For an exact address, contact the listed centre.</p>
+            <div class="source-list">
+              <a href="https://nea.org.np/en/contact-information-of-dcs" target="_blank" rel="noopener noreferrer">NEA distribution-centre directory ↗</a>
+              <a href="https://nea.org.np/en/no-light-numbers" target="_blank" rel="noopener noreferrer">NEA no-light numbers ↗</a>
+            </div>
+          </article>
+        </section>
+
+        <section class="page-section" aria-labelledby="energy-complaints-heading">
+          <article class="panel">
+            <div class="panel-head">
+              <div><h2 id="energy-complaints-heading">Report and track an electricity issue</h2><p>Citizen reports enter Brikshya OS’s shared, role-protected report queue; they are not sent to NEA.</p></div>
+            </div>
+            <div class="data-notice"><strong>Safety</strong>Do not approach downed wires, damaged equipment, or other electrical hazards. Contact NEA or emergency services directly. Avoid sharing names, private addresses, or sensitive personal information in a report.</div>
+            <p class="field-help" id="energy-complaint-access" aria-live="polite">Checking account access…</p>
+            <form id="energy-complaint-form">
+              <div class="form-grid">
+                <div class="form-field"><label for="energy-complaint-type">Issue type</label><select id="energy-complaint-type" name="type" required><option>Electricity outage</option><option>Damaged electricity infrastructure</option><option>Other electricity issue</option></select></div>
+                <div class="form-field"><label for="energy-complaint-location">General location</label><input id="energy-complaint-location" name="location" minlength="2" maxlength="120" placeholder="District, municipality, or public landmark" required></div>
+                <div class="form-field full"><label for="energy-complaint-description">What happened?</label><textarea id="energy-complaint-description" name="description" minlength="10" maxlength="1000" placeholder="Describe what you observed. Do not include personal or sensitive information." required></textarea></div>
+              </div>
+              <div class="form-actions"><button class="btn btn-primary" type="submit">Submit electricity report</button><a class="btn btn-secondary" href="/reports.html?type=Electricity%20outage">Use the full report form</a></div>
+            </form>
+            <p class="field-help" id="energy-complaint-status" role="status" aria-live="polite"></p>
+            <h3 class="energy-subheading">Electricity reports visible to this account</h3>
+            <div class="reports-list" id="energy-complaint-list" aria-live="polite"><div class="empty-state">Sign in to view your report history.</div></div>
+          </article>
+        </section>
+
+        <section class="page-section" aria-labelledby="energy-estimator-heading">
+          <div class="panel">
+            <div class="panel-head"><div><h2 id="energy-estimator-heading">Estimate appliance use</h2><p>Enter the label wattage, number of appliances, and estimated hours used each day.</p></div></div>
+            <div class="data-notice"><strong>Estimate, not a meter reading</strong>Results use only the assumptions you enter. Actual use varies by appliance, setting, duty cycle, and household behaviour.</div>
+            <div class="energy-appliance-heading"><span>Appliance</span><span>Rated watts</span><span>Quantity</span><span>Hours / day</span><span class="sr-only">Remove appliance</span></div>
+            <div id="energy-appliance-rows" class="energy-appliance-rows" aria-live="polite"></div>
+            <p class="field-help" id="energy-appliance-error" role="status" aria-live="polite"></p>
+            <div class="form-actions"><button class="btn btn-secondary" id="energy-add-appliance" type="button">Add appliance</button><button class="btn btn-secondary" id="energy-use-estimate" type="button">Use monthly estimate below</button></div>
+            <div class="metric-grid energy-usage-metrics">
+              <article class="metric-card"><span class="metric-label">Daily estimate</span><strong id="energy-daily-use">0 kWh</strong><small>Based on your inputs</small></article>
+              <article class="metric-card"><span class="metric-label">Weekly estimate</span><strong id="energy-weekly-use">0 kWh</strong><small>7 days</small></article>
+              <article class="metric-card"><span class="metric-label">Monthly estimate</span><strong id="energy-monthly-use">0 kWh</strong><small>30-day estimate</small></article>
+            </div>
+            <div class="reports-list energy-appliance-breakdown" id="energy-appliance-breakdown" aria-live="polite"><div class="empty-state">Add appliances to see their estimated consumption.</div></div>
+          </div>
+        </section>
+
+        <section class="dashboard-grid page-section">
+          <article class="panel">
+            <div class="panel-head"><div><h2>NEA domestic bill estimate</h2><p>Uses the currently linked NEA tariff schedule; this is not a live bill or official account lookup.</p></div><span class="status-chip">Estimate only</span></div>
+            <div class="dashboard-grid equal energy-bill-layout">
+              <div>
+                <div class="form-grid">
+                  <div class="form-field"><label for="monthly-kwh">Monthly use · kWh</label><input id="monthly-kwh" type="number" min="0" max="100000" step="0.1" value="100"></div>
+                  <div class="form-field"><label for="energy-category">Domestic connection category</label><select id="energy-category"><option value="5A">5 A · 230 V</option><option value="15A">15 A · 230 V</option><option value="30A">30 A · 230 V</option></select><small>Confirm the approved category on your NEA bill.</small></div>
+                  <div class="form-field full"><label for="saving-percent">What-if usage reduction · <output id="saving-label">15%</output></label><input id="saving-percent" type="range" min="0" max="50" step="1" value="15"><small>This is a hypothetical comparison, not a forecast.</small></div>
+                </div>
+                <p class="field-help" id="energy-tariff-meta">Loading tariff source details…</p>
+                <p class="field-help"><a href="https://nea.org.np/uploads/shares/Tarrif_rates/Consumer_Tarrif_data.pdf" target="_blank" rel="noopener noreferrer">NEA consumer tariff document ↗</a> · Tariff values are configurable in the project and may not reflect a later tariff decision.</p>
+              </div>
+              <div class="advice-box">
+                <p class="eyebrow">Estimated monthly saving</p>
+                <p class="result-value" id="energy-savings">—</p>
+                <p>Before: <strong id="energy-before">—</strong></p>
+                <p>After: <strong id="energy-after">—</strong></p>
+                <p>Reduced use: <strong id="saved-kwh">—</strong></p>
+                <p class="field-help" id="energy-breakdown"></p>
+              </div>
+            </div>
+            <div class="chart-area"><canvas id="energy-module-chart" role="img" aria-label="Estimated electricity bill before and after the entered usage reduction"></canvas></div>
+          </article>
+          <article class="panel">
+            <div class="panel-head"><div><h2>Practical ways to save</h2><p>General tips; adapt them to your appliance instructions and local conditions.</p></div></div>
+            <div class="tips-grid energy-tips">
+              <div class="tip-card"><strong>Reduce standby use</strong><p>Switch off appliances when safe and practical; avoid unplugging equipment that needs continuous operation.</p></div>
+              <div class="tip-card"><strong>Use efficient lighting</strong><p>Choose efficient lamps and use daylight where it is comfortable and safe.</p></div>
+              <div class="tip-card"><strong>Check appliance labels</strong><p>Compare rated power and efficiency before replacing equipment.</p></div>
+              <div class="tip-card"><strong>Review your bill</strong><p>Use the meter period and tariff category on your latest NEA bill to compare with this estimate.</p></div>
+            </div>
+          </article>
+        </section>
+
+        <section class="page-section">
+          <article class="panel">
+            <div class="panel-head"><div><h2>Renewable energy in Nepal</h2><p>Start with official programme and tariff information; availability, incentives, and suitability vary by location.</p></div></div>
+            <div class="tips-grid energy-renewables">
+              <div class="tip-card"><strong>Solar energy</strong><p>Explore rooftop and off-grid solar options, equipment standards, maintenance, and any current support programmes with AEPC or a qualified provider. Do not assume a subsidy is currently available.</p></div>
+              <div class="tip-card"><strong>Hydropower</strong><p>Hydropower is part of Nepal’s electricity system. For project, generation, and system updates, rely on current NEA publications rather than estimates on this page.</p></div>
+              <div class="tip-card"><strong>Energy efficiency</strong><p>Reduce avoidable use, select appropriately sized efficient appliances, and compare actual bills over the same meter period.</p></div>
+            </div>
+            <div class="source-list">
+              <a href="https://www.aepc.gov.np/pages/solar-energy" target="_blank" rel="noopener noreferrer">AEPC solar energy ↗</a>
+              <a href="https://www.aepc.gov.np/" target="_blank" rel="noopener noreferrer">Alternative Energy Promotion Centre ↗</a>
+              <a href="https://nea.org.np/" target="_blank" rel="noopener noreferrer">Nepal Electricity Authority ↗</a>
+            </div>
+          </article>
+        </section>
+      </main>
+      <footer class="site-footer"><a class="brand-lockup" href="/"><svg class="tree-logo" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M24 43V24M24 33l-9-8m9 2 9-9M24 27l-1-13" stroke="currentColor" stroke-width="2.7" stroke-linecap="round"/><path d="M22 6c-4 0-7 3-7 7 0 1 .2 2 .7 2.9A7 7 0 0 0 13 29a6.7 6.7 0 0 0 6.4 4.8h9.2A8.4 8.4 0 0 0 37 25.4a8.3 8.3 0 0 0-5-7.7A8 8 0 0 0 22 6Z" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/></svg><span>Brikshya OS</span></a><p class="footer-tagline">One Platform. One Planet. A Sustainable Future.</p></footer>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>
